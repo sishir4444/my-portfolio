@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Demo 2: HTML | Sishir Adhikari</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="demo-style.css">
+    <style>
+        .html-preview-box {
+            background-color: #ffffff;
+            color: #0f172a;
+            border-radius: 10px;
+            padding: 20px;
+            min-height: 280px;
+        }
+        .semantic-demo-canvas [data-tag] {
+            position: relative;
+            padding: 14px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px dashed #475569;
+            transition: all 0.25s ease;
+        }
+        .semantic-demo-canvas.show-outlines [data-tag] {
+            border: 2px solid #3b82f6;
+            background: rgba(59, 130, 246, 0.08);
+            padding-top: 26px;
+        }
+        .semantic-demo-canvas.show-outlines [data-tag="nav"] { border-color: #22c55e; background: rgba(34, 197, 94, 0.08); }
+        .semantic-demo-canvas.show-outlines [data-tag="main"] { border-color: #f59e0b; background: rgba(245, 158, 11, 0.06); }
+        .semantic-demo-canvas.show-outlines [data-tag="section"] { border-color: #a855f7; background: rgba(168, 85, 247, 0.08); }
+        .semantic-demo-canvas.show-outlines [data-tag="footer"] { border-color: #ec4899; background: rgba(236, 72, 153, 0.08); }
+
+        .semantic-demo-canvas.show-outlines [data-tag]::before {
+            content: "<" attr(data-tag) ">";
+            position: absolute;
+            top: 4px;
+            left: 8px;
+            font-family: Consolas, monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #93c5fd;
+            background: #0f172a;
+            padding: 1px 6px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top demo-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                Sishir<span class="text-primary">.</span> <small class="text-muted-custom fw-normal fs-6">Live Demos</small>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#demoNav" aria-controls="demoNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="demoNav">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item"><a class="nav-link" data-page="index.html" href="index.html">All Demos</a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="fullstack.html" href="fullstack.html">1. Full Stack</a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="html.html" href="html.html">2. HTML</a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="css.html" href="css.html">3. CSS</a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="bootstrap.html" href="bootstrap.html">4. Bootstrap</a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="javascript.html" href="javascript.html">5. JavaScript</a></li>
+                    <li class="nav-item ms-lg-2"><a class="btn btn-sm btn-outline-primary mt-1 mt-lg-0" href="../index.html"><i class="bi bi-arrow-left me-1"></i>Main Portfolio</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="demo-header">
+        <div class="container">
+            <span class="section-badge mb-3"><i class="bi bi-filetype-html"></i> Section 2 Live Demo</span>
+            <h1 class="display-6 fw-bold">HTML (HyperText Markup Language)</h1>
+            <p class="text-muted-custom mb-0" style="max-width: 760px;">
+                Explore how HTML defines page structure using semantic elements (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;form&gt;</code>, <code>&lt;footer&gt;</code>) and test live HTML code directly in your browser.
+            </p>
+        </div>
+    </header>
+
+    <main class="container py-5">
+
+        <!-- Demo 1: Semantic Structure Inspector -->
+        <section class="demo-card mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h2 class="h5 fw-bold mb-1">1. Semantic HTML Structure Inspector</h2>
+                    <p class="text-muted-custom small mb-0">Toggle semantic outlines to see how meaningful HTML tags organize a portfolio page.</p>
+                </div>
+                <button id="toggleSemanticBtn" class="btn btn-primary btn-sm">
+                    <i class="bi bi-bounding-box me-1"></i> Show Semantic Tag Outlines
+                </button>
+            </div>
+
+            <div id="semanticCanvas" class="semantic-demo-canvas">
+                <header data-tag="header">
+                    <nav data-tag="nav" class="d-flex justify-content-between align-items-center mb-0">
+                        <strong>Sishir.</strong>
+                        <span class="small text-muted-custom">Home &bull; About &bull; Projects &bull; Contact</span>
+                    </nav>
+                </header>
+                <main data-tag="main">
+                    <section data-tag="section">
+                        <h3 class="h6 fw-bold mb-1">About Me</h3>
+                        <p class="small text-muted-custom mb-0">Semantic <code>&lt;section&gt;</code> groups related content with a clear heading.</p>
+                    </section>
+                    <section data-tag="section" class="mb-0">
+                        <article data-tag="article" class="mb-0">
+                            <h3 class="h6 fw-bold mb-1">Portfolio Project Card</h3>
+                            <p class="small text-muted-custom mb-0"><code>&lt;article&gt;</code> represents a self-contained item such as a project or post.</p>
+                        </article>
+                    </section>
+                </main>
+                <footer data-tag="footer" class="mb-0">
+                    <small class="text-muted-custom">&copy; 2026 Sishir Adhikari &mdash; Footer landmark</small>
+                </footer>
+            </div>
+        </section>
+
+        <!-- Demo 2: Live HTML Editor -->
+        <section class="demo-card mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h2 class="h5 fw-bold mb-1">2. Interactive HTML Live Playground</h2>
+                    <p class="text-muted-custom small mb-0">Choose an example or edit the HTML on the left to see the browser render it on the right.</p>
+                </div>
+                <div class="btn-group btn-group-sm" role="group" aria-label="HTML Presets">
+                    <button type="button" class="btn btn-outline-light preset-btn active" data-preset="section">Section</button>
+                    <button type="button" class="btn btn-outline-light preset-btn" data-preset="form">Form</button>
+                    <button type="button" class="btn btn-outline-light preset-btn" data-preset="table">Table</button>
+                    <button type="button" class="btn btn-outline-light preset-btn" data-preset="list">Lists</button>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <label for="htmlEditor" class="form-label small text-muted-custom">Raw HTML Markup (Editable)</label>
+                    <textarea id="htmlEditor" class="form-control demo-textarea font-monospace" rows="12" spellcheck="false"></textarea>
+                </div>
+                <div class="col-lg-6">
+                    <label class="form-label small text-muted-custom">Rendered Browser Output (No CSS Styling)</label>
+                    <div id="htmlOutput" class="html-preview-box"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explanation -->
+        <section class="explain-box">
+            <h2 class="h6 fw-bold mb-2"><i class="bi bi-info-circle me-1 text-primary"></i> How this demonstrates HTML</h2>
+            <p class="mb-0 text-muted-custom small">
+                Notice in the right-hand preview above that HTML alone creates structure and meaning—headings, paragraphs, labels, inputs, tables, and lists—without visual styling. Later, CSS and Bootstrap are layered on top to control colors, spacing, and responsive layout.
+            </p>
+        </section>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a href="fullstack.html" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left me-1"></i>1. Full Stack</a>
+            <a href="css.html" class="btn btn-primary btn-sm">Next: 3. CSS Demo <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+    </main>
+
+    <footer class="demo-footer text-center">
+        <div class="container">
+            &copy; <span id="demoYear"></span> Sishir Bahadur Adhikari Chhetri Yadav &bull; Full Stack Development ePortfolio Live Demos
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="demo-shared.js"></script>
+    <script>
+        const toggleBtn = document.getElementById("toggleSemanticBtn");
+        const canvas = document.getElementById("semanticCanvas");
+        toggleBtn.addEventListener("click", function () {
+            canvas.classList.toggle("show-outlines");
+            const active = canvas.classList.contains("show-outlines");
+            toggleBtn.innerHTML = active
+                ? '<i class="bi bi-eye-slash me-1"></i> Hide Semantic Tag Outlines'
+                : '<i class="bi bi-bounding-box me-1"></i> Show Semantic Tag Outlines';
+        });
+
+        const presets = {
+            section: `<section id="about">\n  <h2>About Me</h2>\n  <p>I am an aspiring <strong>Full Stack Developer</strong> studying BSc IT.</p>\n  <a href="https://sishir4444.github.io/my-portfolio/" target="_blank">Visit My Portfolio</a>\n</section>`,
+            form: `<form>\n  <h3>Contact Form</h3>\n  <label for="name">Name:</label><br>\n  <input type="text" id="name" placeholder="Your name" required><br><br>\n  <label for="email">Email:</label><br>\n  <input type="email" id="email" placeholder="you@example.com" required><br><br>\n  <button type="submit">Send Message</button>\n</form>`,
+            table: `<h3>Module Topics</h3>\n<table border="1" cellpadding="6">\n  <thead>\n    <tr><th>Topic</th><th>Role</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>HTML</td><td>Page Structure</td></tr>\n    <tr><td>CSS</td><td>Visual Styling</td></tr>\n    <tr><td>JavaScript</td><td>Interactivity</td></tr>\n  </tbody>\n</table>`,
+            list: `<h3>Core Skills</h3>\n<ul>\n  <li>HTML5 &amp; Semantic Markup</li>\n  <li>CSS3 &amp; Flexbox</li>\n  <li>Bootstrap 5</li>\n  <li>JavaScript &amp; FastAPI</li>\n</ul>`
+        };
+
+        const editor = document.getElementById("htmlEditor");
+        const output = document.getElementById("htmlOutput");
+
+        function renderHtml() {
+            output.innerHTML = editor.value;
+        }
+
+        editor.value = presets.section;
+        renderHtml();
+        editor.addEventListener("input", renderHtml);
+
+        document.querySelectorAll(".preset-btn").forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                editor.value = presets[btn.dataset.preset];
+                renderHtml();
+            });
+        });
+    </script>
+</body>
+</html>

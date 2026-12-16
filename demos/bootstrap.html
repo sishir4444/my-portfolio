@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Demo 4: Bootstrap Framework | Sishir Adhikari</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="demo-style.css">
+    <style>
+        .viewport-frame {
+            margin: 0 auto;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            background-color: #0b1120;
+            padding: 18px;
+            transition: max-width 0.35s ease;
+            max-width: 100%;
+        }
+        .grid-demo-box {
+            background-color: var(--card-background);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top demo-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                Sishir<span class="text-primary">.</span> <small class="text-muted-custom fw-normal fs-6">Live Demos</small>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#demoNav" aria-controls="demoNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="demoNav">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item"><a class="nav-link" data-page="index.html" href="index.html">All Demos</a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="fullstack.html" href="fullstack.html">1. Full Stack</a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="html.html" href="html.html">2. HTML</a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="css.html" href="css.html">3. CSS</a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="bootstrap.html" href="bootstrap.html">4. Bootstrap</a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="javascript.html" href="javascript.html">5. JavaScript</a></li>
+                    <li class="nav-item ms-lg-2"><a class="btn btn-sm btn-outline-primary mt-1 mt-lg-0" href="../index.html"><i class="bi bi-arrow-left me-1"></i>Main Portfolio</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="demo-header">
+        <div class="container">
+            <span class="section-badge mb-3"><i class="bi bi-bootstrap"></i> Section 4 Live Demo</span>
+            <h1 class="display-6 fw-bold">Bootstrap 5 Framework</h1>
+            <p class="text-muted-custom mb-0" style="max-width: 760px;">
+                Test Bootstrap's 12-column responsive grid system, pre-built interactive components (Modals, Alerts, Progress Bars), and utility classes without writing custom CSS.
+            </p>
+        </div>
+    </header>
+
+    <main class="container py-5">
+
+        <!-- Demo 1: Responsive Grid Simulator -->
+        <section class="demo-card mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h2 class="h5 fw-bold mb-1">1. Responsive 12-Column Grid Simulator</h2>
+                    <p class="text-muted-custom small mb-0">Switch simulated screen sizes to see how <code>col-12</code>, <code>col-md-6</code>, and <code>col-lg-4</code> adapt.</p>
+                </div>
+                <div class="btn-group btn-group-sm" role="group" aria-label="Viewport size">
+                    <button type="button" class="btn btn-outline-light vp-btn" data-mode="mobile"><i class="bi bi-phone me-1"></i>Mobile (1 col)</button>
+                    <button type="button" class="btn btn-outline-light vp-btn" data-mode="tablet"><i class="bi bi-tablet me-1"></i>Tablet (2 cols)</button>
+                    <button type="button" class="btn btn-outline-light vp-btn active" data-mode="desktop"><i class="bi bi-laptop me-1"></i>Desktop (3 cols)</button>
+                </div>
+            </div>
+
+            <div id="viewportFrame" class="viewport-frame">
+                <div id="gridRow" class="row g-3">
+                    <div class="grid-col col-lg-4 col-md-6 col-12">
+                        <div class="grid-demo-box">
+                            <span class="badge bg-primary mb-2">Card 1</span>
+                            <h3 class="h6 fw-bold mb-1">Frontend</h3>
+                            <p class="small text-muted-custom mb-0">HTML, CSS, JS</p>
+                        </div>
+                    </div>
+                    <div class="grid-col col-lg-4 col-md-6 col-12">
+                        <div class="grid-demo-box">
+                            <span class="badge bg-info text-dark mb-2">Card 2</span>
+                            <h3 class="h6 fw-bold mb-1">Backend</h3>
+                            <p class="small text-muted-custom mb-0">Python &amp; FastAPI</p>
+                        </div>
+                    </div>
+                    <div class="grid-col col-lg-4 col-md-12 col-12">
+                        <div class="grid-demo-box">
+                            <span class="badge bg-success mb-2">Card 3</span>
+                            <h3 class="h6 fw-bold mb-1">Database</h3>
+                            <p class="small text-muted-custom mb-0">PostgreSQL</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Demo 2: Interactive Bootstrap Components -->
+        <section class="demo-card mb-4">
+            <h2 class="h5 fw-bold mb-1">2. Ready-Made Bootstrap Components</h2>
+            <p class="text-muted-custom small mb-4">Bootstrap includes styled components and JavaScript plugins out of the box.</p>
+
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="demo-card-subtle h-100">
+                        <h3 class="h6 fw-bold mb-3">Interactive Modal &amp; Alerts</h3>
+                        <div class="alert alert-primary alert-dismissible fade show small" role="alert">
+                            <strong>Bootstrap Alert!</strong> Built with <code>.alert .alert-primary</code>.
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#bsDemoModal">
+                            <i class="bi bi-window-stack me-1"></i> Open Bootstrap Modal
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="demo-card-subtle h-100">
+                        <h3 class="h6 fw-bold mb-3">Progress Bars &amp; Utility Classes</h3>
+                        <p class="small mb-1">HTML &amp; CSS <span class="float-end text-muted-custom">90%</span></p>
+                        <div class="progress mb-3" style="height: 10px;">
+                            <div class="progress-bar bg-primary" style="width: 90%"></div>
+                        </div>
+                        <p class="small mb-1">Bootstrap 5 <span class="float-end text-muted-custom">85%</span></p>
+                        <div class="progress mb-3" style="height: 10px;">
+                            <div class="progress-bar bg-info" style="width: 85%"></div>
+                        </div>
+                        <p class="small mb-1">JavaScript &amp; FastAPI <span class="float-end text-muted-custom">80%</span></p>
+                        <div class="progress" style="height: 10px;">
+                            <div class="progress-bar bg-success" style="width: 80%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explanation -->
+        <section class="explain-box">
+            <h2 class="h6 fw-bold mb-2"><i class="bi bi-info-circle me-1 text-primary"></i> How this demonstrates the Bootstrap Framework</h2>
+            <p class="mb-0 text-muted-custom small">
+                Bootstrap speeds up development by providing a 12-column responsive grid (<code>.container</code>, <code>.row</code>, <code>.col-md-6</code>, <code>.col-lg-4</code>), utility spacing classes (<code>.mb-3</code>, <code>.p-4</code>), and interactive components like the collapsible navbar and modal dialog shown above.
+            </p>
+        </section>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a href="css.html" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left me-1"></i>3. CSS</a>
+            <a href="javascript.html" class="btn btn-primary btn-sm">Next: 5. JavaScript Demo <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+    </main>
+
+    <!-- Bootstrap Modal -->
+    <div class="modal fade" id="bsDemoModal" tabindex="-1" aria-labelledby="bsDemoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-light border-secondary">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title" id="bsDemoModalLabel"><i class="bi bi-bootstrap-fill text-primary me-2"></i>Bootstrap 5 Modal</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body small text-muted-custom">
+                    This dialog opened automatically using Bootstrap's <code>data-bs-toggle="modal"</code> attribute—no custom JavaScript required!
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-sm btn-primary" data-bs-dismiss="modal">Got it</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="demo-footer text-center">
+        <div class="container">
+            &copy; <span id="demoYear"></span> Sishir Bahadur Adhikari Chhetri Yadav &bull; Full Stack Development ePortfolio Live Demos
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="demo-shared.js"></script>
+    <script>
+        const viewportFrame = document.getElementById("viewportFrame");
+        const gridCols = document.querySelectorAll(".grid-col");
+
+        document.querySelectorAll(".vp-btn").forEach(btn => {
+            btn.addEventListener("click", function () {
+                document.querySelectorAll(".vp-btn").forEach(b => b.classList.remove("active"));
+                this.classList.add("active");
+                const mode = this.dataset.mode;
+
+                if (mode === "mobile") {
+                    viewportFrame.style.maxWidth = "375px";
+                    gridCols.forEach(c => { c.className = "grid-col col-12"; });
+                } else if (mode === "tablet") {
+                    viewportFrame.style.maxWidth = "720px";
+                    gridCols[0].className = "grid-col col-6";
+                    gridCols[1].className = "grid-col col-6";
+                    gridCols[2].className = "grid-col col-12";
+                } else {
+                    viewportFrame.style.maxWidth = "100%";
+                    gridCols[0].className = "grid-col col-lg-4 col-md-6 col-12";
+                    gridCols[1].className = "grid-col col-lg-4 col-md-6 col-12";
+                    gridCols[2].className = "grid-col col-lg-4 col-md-12 col-12";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Demo 5: JavaScript | Sishir Adhikari</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="demo-style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top demo-navbar">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                Sishir<span class="text-primary">.</span> <small class="text-muted-custom fw-normal fs-6">Live Demos</small>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#demoNav" aria-controls="demoNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="demoNav">
+                <ul class="navbar-nav ms-auto gap-1">
+                    <li class="nav-item"><a class="nav-link" data-page="index.html" href="index.html">All Demos</a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="fullstack.html" href="fullstack.html">1. Full Stack</a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="html.html" href="html.html">2. HTML</a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="css.html" href="css.html">3. CSS</a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="bootstrap.html" href="bootstrap.html">4. Bootstrap</a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="javascript.html" href="javascript.html">5. JavaScript</a></li>
+                    <li class="nav-item ms-lg-2"><a class="btn btn-sm btn-outline-primary mt-1 mt-lg-0" href="../index.html"><i class="bi bi-arrow-left me-1"></i>Main Portfolio</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="demo-header">
+        <div class="container">
+            <span class="section-badge mb-3"><i class="bi bi-filetype-js"></i> Section 5 Live Demo</span>
+            <h1 class="display-6 fw-bold">JavaScript (Interactivity &amp; Logic)</h1>
+            <p class="text-muted-custom mb-0" style="max-width: 760px;">
+                Try live DOM manipulation, event listeners, client-side form validation, and asynchronous <code>fetch()</code> API calls directly in the browser.
+            </p>
+        </div>
+    </header>
+
+    <main class="container py-5">
+
+        <div class="row g-4 mb-4">
+            <!-- Demo 1: DOM Manipulation & Filtering -->
+            <div class="col-lg-6">
+                <section class="demo-card h-100">
+                    <h2 class="h5 fw-bold mb-1">1. DOM Manipulation &amp; Filtering</h2>
+                    <p class="text-muted-custom small mb-3">Filter skills dynamically or add a new item directly into the DOM.</p>
+
+                    <div class="btn-group btn-group-sm mb-3" role="group" aria-label="Skill Filter">
+                        <button type="button" class="btn btn-outline-light filter-btn active" data-filter="all">All</button>
+                        <button type="button" class="btn btn-outline-light filter-btn" data-filter="frontend">Frontend</button>
+                        <button type="button" class="btn btn-outline-light filter-btn" data-filter="backend">Backend</button>
+                    </div>
+
+                    <div id="skillList" class="d-flex flex-wrap gap-2 mb-3"></div>
+
+                    <form id="addSkillForm" class="input-group input-group-sm">
+                        <input type="text" id="newSkillInput" class="form-control demo-input" placeholder="Add a skill (e.g. React)" required>
+                        <select id="newSkillCat" class="form-select demo-select" style="max-width: 120px;">
+                            <option value="frontend">Frontend</option>
+                            <option value="backend">Backend</option>
+                        </select>
+                        <button class="btn btn-primary" type="submit">Add</button>
+                    </form>
+                </section>
+            </div>
+
+            <!-- Demo 2: Form Validation & Events -->
+            <div class="col-lg-6">
+                <section class="demo-card h-100">
+                    <h2 class="h5 fw-bold mb-1">2. Event Handling &amp; Live Validation</h2>
+                    <p class="text-muted-custom small mb-3">Uses <code>input</code> and <code>submit</code> events with <code>event.preventDefault()</code>.</p>
+
+                    <form id="jsValForm">
+                        <div class="mb-2">
+                            <label for="jsMsgInput" class="form-label small d-flex justify-content-between">
+                                <span>Message (min 10 chars)</span>
+                                <span id="charCount" class="text-muted-custom">0 / 100</span>
+                            </label>
+                            <textarea id="jsMsgInput" class="form-control form-control-sm demo-textarea" rows="3" maxlength="100" placeholder="Type a short message..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-sm">Validate &amp; Submit</button>
+                        <div id="jsValFeedback" class="small mt-2"></div>
+                    </form>
+                </section>
+            </div>
+        </div>
+
+        <!-- Demo 3: Async Fetch API -->
+        <section class="demo-card mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h2 class="h5 fw-bold mb-1">3. Asynchronous <code>fetch()</code> &amp; JSON Demo</h2>
+                    <p class="text-muted-custom small mb-0">Fetches live public data from the GitHub REST API using <code>async/await</code> and updates the page without reloading.</p>
+                </div>
+                <button id="fetchGithubBtn" class="btn btn-primary btn-sm">
+                    <i class="bi bi-github me-1"></i> Fetch GitHub Profile (sishir4444)
+                </button>
+            </div>
+
+            <div id="githubResult" class="demo-card-subtle">
+                <span class="text-muted-custom small">Click "Fetch GitHub Profile" to run an asynchronous <code>fetch()</code> request.</span>
+            </div>
+        </section>
+
+        <!-- Explanation -->
+        <section class="explain-box">
+            <h2 class="h6 fw-bold mb-2"><i class="bi bi-info-circle me-1 text-primary"></i> How this demonstrates JavaScript</h2>
+            <p class="mb-0 text-muted-custom small">
+                JavaScript listens for user interactions (<code>click</code>, <code>input</code>, <code>submit</code>), updates the DOM dynamically without refreshing the page, validates user input before submission, and uses <code>async/await</code> with <code>fetch()</code> to retrieve and display live JSON data from external APIs.
+            </p>
+        </section>
+
+        <div class="d-flex justify-content-between mt-4">
+            <a href="bootstrap.html" class="btn btn-outline-light btn-sm"><i class="bi bi-arrow-left me-1"></i>4. Bootstrap</a>
+            <a href="index.html" class="btn btn-primary btn-sm"><i class="bi bi-grid me-1"></i>Back to All Demos</a>
+        </div>
+    </main>
+
+    <footer class="demo-footer text-center">
+        <div class="container">
+            &copy; <span id="demoYear"></span> Sishir Bahadur Adhikari Chhetri Yadav &bull; Full Stack Development ePortfolio Live Demos
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="demo-shared.js"></script>
+    <script>
+        // 1. DOM Manipulation & Filtering
+        const skills = [
+            { name: "HTML5", cat: "frontend" },
+            { name: "CSS3", cat: "frontend" },
+            { name: "Bootstrap 5", cat: "frontend" },
+            { name: "JavaScript", cat: "frontend" },
+            { name: "Python FastAPI", cat: "backend" },
+            { name: "PostgreSQL", cat: "backend" }
+        ];
+        let activeFilter = "all";
+        const skillList = document.getElementById("skillList");
+
+        function renderSkills() {
+            skillList.innerHTML = "";
+            const filtered = activeFilter === "all" ? skills : skills.filter(s => s.cat === activeFilter);
+            filtered.forEach(s => {
+                const badge = document.createElement("span");
+                badge.className = s.cat === "frontend" ? "badge bg-primary p-2" : "badge bg-success p-2";
+                badge.textContent = s.name;
+                skillList.appendChild(badge);
+            });
+        }
+        renderSkills();
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.addEventListener("click", function () {
+                document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+                this.classList.add("active");
+                activeFilter = this.dataset.filter;
+                renderSkills();
+            });
+        });
+
+        document.getElementById("addSkillForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const input = document.getElementById("newSkillInput");
+            const cat = document.getElementById("newSkillCat").value;
+            if (input.value.trim()) {
+                skills.push({ name: input.value.trim(), cat: cat });
+                input.value = "";
+                renderSkills();
+            }
+        });
+
+        // 2. Live Validation
+        const jsMsgInput = document.getElementById("jsMsgInput");
+        const charCount = document.getElementById("charCount");
+        const jsValFeedback = document.getElementById("jsValFeedback");
+
+        jsMsgInput.addEventListener("input", function () {
+            charCount.textContent = jsMsgInput.value.length + " / 100";
+        });
+
+        document.getElementById("jsValForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const len = jsMsgInput.value.trim().length;
+            if (len < 10) {
+                jsValFeedback.className = "small mt-2 text-danger";
+                jsValFeedback.textContent = "Please enter at least 10 characters (currently " + len + ").";
+            } else {
+                jsValFeedback.className = "small mt-2 text-success";
+                jsValFeedback.textContent = "Valid! JavaScript intercepted the form submit without reloading the page.";
+            }
+        });
+
+        // 3. Async Fetch API
+        document.getElementById("fetchGithubBtn").addEventListener("click", async function () {
+            const box = document.getElementById("githubResult");
+            box.innerHTML = '<span class="text-info small">Loading from https://api.github.com/users/sishir4444 ...</span>';
+            try {
+                const res = await fetch("https://api.github.com/users/sishir4444");
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const user = await res.json();
+                box.innerHTML = `
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <img src="${user.avatar_url}" alt="GitHub Avatar" width="60" height="60" class="rounded-circle border border-primary">
+                        <div>
+                            <h3 class="h6 fw-bold mb-1">${escapeHtml(user.name || user.login)} <span class="badge bg-secondary">@${escapeHtml(user.login)}</span></h3>
+                            <p class="small text-muted-custom mb-1">Public Repositories: <strong>${user.public_repos}</strong> &bull; Followers: <strong>${user.followers}</strong></p>
+                            <a href="${user.html_url}" target="_blank" class="small text-primary">Open GitHub Profile <i class="bi bi-box-arrow-up-right"></i></a>
+                        </div>
+                    </div>`;
+            } catch (err) {
+                box.innerHTML = '<span class="text-warning small">Could not reach GitHub API (' + escapeHtml(err.message) + '). Check your internet connection.</span>';
+            }
+        });
+    </script>
+</body>
+</html>
