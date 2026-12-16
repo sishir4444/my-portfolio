@@ -1,0 +1,376 @@
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+:root {
+    --background: #0f172a;
+    --background-light: #172238;
+    --card-background: #1e293b;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border-color: #334155;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background);
+    color: var(--text-primary);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+section {
+    scroll-margin-top: 75px;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =========================================
+   2. NAVIGATION BAR
+========================================= */
+
+.navbar {
+    background-color: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    transition: padding 0.3s ease;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+.navbar .nav-link {
+    color: var(--text-secondary);
+    margin-left: 15px;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: var(--accent);
+}
+
+.navbar-toggler {
+    border-color: var(--border-color);
+}
+
+.navbar-toggler:focus {
+    box-shadow: none;
+}
+
+/* =========================================
+   3. HERO SECTION
+========================================= */
+
+.hero-section {
+    background:
+        radial-gradient(
+            circle at 85% 30%,
+            rgba(59, 130, 246, 0.12),
+            transparent 30%
+        ),
+        var(--background);
+
+    padding-top: 80px;
+}
+
+.hero-section h1 {
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.hero-section h2 {
+    font-weight: 400;
+}
+
+.hero-description {
+    color: var(--text-secondary);
+    max-width: 600px;
+    font-size: 1.05rem;
+}
+
+.profile-image {
+    width: 300px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 3px solid var(--accent);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================
+   4. BUTTONS
+========================================= */
+
+.btn {
+    padding: 11px 24px;
+    border-radius: 7px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.btn-outline-light:hover {
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   5. GENERAL SECTION STYLING
+========================================= */
+
+.section-padding {
+    padding: 100px 0;
+}
+
+.alternate-section {
+    background-color: var(--background-light);
+}
+
+.section-heading p {
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+}
+
+.section-heading h2 {
+    font-size: 2.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* =========================================
+   6. CONTENT CARDS
+========================================= */
+
+.content-card {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 30px;
+    height: 100%;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.content-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.content-card h3 {
+    color: var(--text-primary);
+}
+
+.content-card p {
+    color: var(--text-secondary);
+}
+
+.content-card a {
+    color: var(--accent);
+}
+
+/* =========================================
+   7. EXPERIENCE SECTION
+========================================= */
+
+.experience-list {
+    padding-left: 20px;
+    color: var(--text-secondary);
+}
+
+.experience-list li {
+    margin-bottom: 10px;
+}
+
+/* =========================================
+   8. SKILLS SECTION
+========================================= */
+
+.skill-icon {
+    font-size: 2.5rem;
+    color: var(--accent);
+}
+
+.content-card h3 {
+    margin-bottom: 12px;
+}
+
+/* =========================================
+   9. PROJECT SECTION
+========================================= */
+
+.project-card {
+    min-height: 230px;
+}
+
+.project-icon {
+    font-size: 2.3rem;
+    color: var(--accent);
+}
+
+/* =========================================
+   10. INTERESTS SECTION
+========================================= */
+
+.interest-card {
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 30px 15px;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.interest-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.interest-card i {
+    font-size: 2.3rem;
+    color: var(--accent);
+}
+
+.interest-card p {
+    margin-top: 15px;
+    margin-bottom: 0;
+    color: var(--text-primary);
+}
+
+/* =========================================
+   11. CONTACT FORM
+========================================= */
+
+.form-label {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.form-control {
+    background-color: var(--background);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 12px;
+}
+
+.form-control:focus {
+    background-color: var(--background);
+    color: var(--text-primary);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 0.2rem rgba(59, 130, 246, 0.2);
+}
+
+.form-control::placeholder {
+    color: #64748b;
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+#formStatus {
+    font-weight: 500;
+}
+
+/* =========================================
+   12. FOOTER
+========================================= */
+
+.footer-section {
+    background-color: #0b1120;
+    padding: 35px 0;
+    border-top: 1px solid var(--border-color);
+}
+
+/* =========================================
+   13. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 991px) {
+
+    .navbar .nav-link {
+        margin-left: 0;
+        padding: 10px 0;
+    }
+
+    .navbar-collapse {
+        padding-top: 15px;
+    }
+
+    .hero-section {
+        text-align: center;
+        padding-top: 100px;
+    }
+
+    .hero-description {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .profile-image {
+        width: 260px;
+        height: 300px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .section-padding {
+        padding: 70px 0;
+    }
+
+    .hero-section h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-section h2 {
+        font-size: 1.25rem;
+    }
+
+    .hero-description {
+        font-size: 0.95rem;
+    }
+
+    .section-heading h2 {
+        font-size: 1.8rem;
+    }
+
+    .profile-image {
+        width: 220px;
+        height: 260px;
+    }
+
+    .content-card {
+        padding: 22px;
+    }
+
+}
