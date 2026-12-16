@@ -144,7 +144,7 @@ contactForm.addEventListener("submit", async function (event) {
 
         // Send the form data to our FastAPI backend.
         const response = await fetch(
-            "http://127.0.0.1:8000/contact",
+            "https://my-portfolio-il7e.onrender.com/contact",
             {
                 method: "POST",
 
